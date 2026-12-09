@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://wnpuaeuvurppmtyhltlt.supabase.co; img-src https://wnpuaeuvurppmtyhltlt.supabase.co data:; media-src https://wnpuaeuvurppmtyhltlt.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#FCFAF7">
+  <title>Tus publicaciones</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hello">
+      <p class="brand" id="brand">Tus publicaciones</p>
+      <h1 id="hi">Hola 🌿</h1>
+      <p class="lead" id="lead">Un momento, estoy cargando tus publicaciones.</p>
+      <div class="tabs" id="tabs" hidden>
+        <button type="button" class="tab" data-tab="waiting" aria-pressed="true">Por revisar <span class="n" id="n-waiting"></span></button>
+        <button type="button" class="tab" data-tab="answered" aria-pressed="false">Ya respondidas <span class="n" id="n-answered"></span></button>
+      </div>
+    </header>
+    <main id="list" aria-live="polite" aria-busy="true"></main>
+    <footer id="foot">Página privada. La prepara Ana, de Youtopia Atelier.</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
