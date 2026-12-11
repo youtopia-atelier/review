@@ -148,6 +148,29 @@ function textBlock(heading, body, clamp) {
   return el("section", { class: "caption" }, el("h3", { text: heading }), text, more);
 }
 
+// A script reads as beats: "1. Gancho" titles, then one line per role, each marked by
+// its emoji: 🎙️ what she says, 💬 the English subtitle, ✏️ what the pencil draws.
+// Built with textContent only, never HTML.
+const ROLE = [["🎙️", "say"], ["🎙", "say"], ["💬", "sub"], ["✏️", "draw"], ["✏", "draw"]];
+function scriptBlock(body) {
+  const box = el("div", { class: "script" });
+  for (const raw of body.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^\d+\.\s/.test(line)) { box.append(el("h4", { text: line })); continue; }
+    const role = ROLE.find(([e]) => line.startsWith(e));
+    if (role) {
+      const text = line.slice(role[0].length).replace(/^️/, "").trim();
+      box.append(el("p", { class: `line ${role[1]}` },
+        el("span", { class: "mark", "aria-hidden": "true", text: role[0] }), el("span", { text })));
+    } else {
+      box.append(el("p", { class: "line intro", text: line }));
+    }
+  }
+  return el("section", { class: "caption" }, el("h3", { text: "Guion" }),
+    el("p", { class: "legend", text: "🎙️ lo que dices · 💬 subtítulo en inglés · ✏️ lo que se dibuja" }), box);
+}
+
 function card(it) {
   const date = when(it.publish_at);
   const isScript = it.kind === "script";
@@ -172,9 +195,9 @@ function card(it) {
   }));
 
   // a script is read in full; an article body is long, so it starts folded
-  const body = it.body
-    ? textBlock(isScript ? "Guion" : it.kind === "blog" ? "Artículo" : "Texto", it.body, !isScript)
-    : null;
+  const body = !it.body ? null
+    : isScript ? scriptBlock(it.body)
+    : textBlock(it.kind === "blog" ? "Artículo" : "Texto", it.body, true);
   const caption = it.caption || !isScript
     ? textBlock(it.kind === "blog" ? "Resumen" : "Texto de la publicación", it.caption || "(sin texto)", true)
     : null;

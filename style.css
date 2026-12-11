@@ -193,3 +193,14 @@ footer { text-align: center; font-size: 0.85rem; color: var(--grey); margin-top:
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a script, beat by beat (9 Dec 2026) */
+.legend { margin: -0.2rem 0 0.8rem; font-size: 0.82rem; color: var(--grey); }
+.script h4 { font: 700 1rem/1.3 var(--serif); color: var(--sage-dark); margin: 1.1rem 0 0.35rem; }
+.script h4:first-of-type { margin-top: 0.6rem; }
+.script .line { display: flex; gap: 0.5rem; margin: 0 0 0.35rem; overflow-wrap: anywhere; }
+.script .line .mark { flex: none; width: 1.3rem; text-align: center; }
+.script .line.intro { display: block; color: var(--grey); margin-bottom: 0.25rem; }
+.script .line.say { font-size: 1.02rem; }
+.script .line.sub { color: var(--grey); font-style: italic; font-size: 0.93rem; }
+.script .line.draw { color: var(--sage-dark); font-size: 0.9rem; }
