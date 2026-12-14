@@ -174,7 +174,9 @@ function scriptBlock(body) {
 function card(it) {
   const date = when(it.publish_at);
   const isScript = it.kind === "script";
-  const dateLabel = it.status === "published" ? "Publicada el" : isScript ? "Saldría el" : "Fecha propuesta:";
+  // 14 Dec 2026: approving a finished reel or carousel publishes it by itself
+  // at this date (POSTOPIA cloud, client_gate), so the label says so.
+  const dateLabel = it.status === "published" ? "Publicada el" : isScript ? "Saldría el" : "Se publica el";
   const meta = el("div", { class: "meta" },
     el("span", { class: "pill", text: KIND[it.kind] || it.kind }),
     it.version > 1 && isWaiting(it) ? el("span", { class: "pill new", text: "Nueva versión con tus cambios" }) : null,
@@ -232,6 +234,9 @@ function fillDecision(node, it) {
   if (it.status === "approved") {
     box.replaceChildren(el("div", { class: "answer ok" },
       el("p", { text: `✅ Lo aprobaste${it.decided_at ? " el " + shortDay(it.decided_at) : ""}. ¡Gracias!` }),
+      el("p", { class: "next", text: it.kind === "script"
+        ? "Ahora preparo el video o las imágenes y te los muestro aquí."
+        : `Sale sola en tu Instagram${when(it.publish_at) ? " el " + when(it.publish_at) : ""}.` }),
       redo(node, it)));
     return;
   }
@@ -247,6 +252,9 @@ function fillDecision(node, it) {
   const change = el("button", { type: "button", class: "btn change", text: "✏️ Pedir un cambio", "aria-expanded": "false" });
   const buttons = el("div", { class: "buttons" }, yes, change);
   box.replaceChildren(buttons);
+  if (it.kind !== "script") {
+    box.append(el("p", { class: "next", text: "Si lo apruebas, sale solo en tu Instagram en la fecha de arriba." }));
+  }
   yes.addEventListener("click", () => decide(node, it, "approve", "", [yes, change]));
   change.addEventListener("click", () => {
     if (box.querySelector(".ask")) return box.querySelector("textarea").focus();
